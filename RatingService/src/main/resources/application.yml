@@ -1,0 +1,31 @@
+server:
+  port: 8084
+
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+  endpoint:
+    prometheus:
+      access: unrestricted
+
+
+#eureka:
+#  instance:
+#    instance-id: my-user-service-instance
+#    prefer-ip-address: true
+#client:
+#  register-with-eureka: true
+#  fetch-registry: true
+#  service-url:
+#    defaultZone: http://localhost:8761/eureka/
+spring:
+  application:
+    name: RATING-SERVICE
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/microservices}
+

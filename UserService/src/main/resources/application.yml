@@ -1,0 +1,71 @@
+spring:
+#  eureka:
+#    instance:
+#      instance-id: my-user-service-instance
+#      prefer-ip-address: true
+#  client:
+#    register-with-eureka: true
+#    fetch-registry: true
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/microservices}
+  application:
+    name: my-user-service
+server:
+  port: 8086
+management:
+  health:
+     circuitbreakers:
+       enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+#    @CircuitBreaker(name="ratingHotelBreaker",fallbackMethod = "ratingHotelFallback")
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      ratingHotelBreaker:
+        registerHealthIndicator: true
+        eventConsumerBufferSize: 10
+        failureRateThreshold: 50
+        minimumNumberOfCalls: 5
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 6s
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowSize: 10
+        slidingWindowType: COUNT_BASED
+
+  retry:
+    instances:
+      ratingHotelBreaker:
+        max-attempts: 3
+        wait-duration: 5s
+
+
+
+  ratelimiter:
+    instances:
+      ratingHotelLimiter:
+        limitForPeriod: 3
+        limitRefreshPeriod: 15s
+        timeoutDuration: 0
+        registerHealthIndicator: true
+        eventConsumerBufferSize: 10
+  bulkhead:
+    instances:
+      ratingHotelBulkHead:
+        maxConcurrentCalls: 1
+        maxWaitDuration: 0
+
+
+  timelimiter:
+    instances:
+      ratingHotelTimeLimiter:
+        timeoutDuration: 5s
+        cancelRunningFuture: true
