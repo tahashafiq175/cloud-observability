@@ -26,4 +26,5 @@ public class HotelController {
     public ResponseEntity<Hotel> getHotelById(@PathVariable String hotelId) {
         return  ResponseEntity.status(HttpStatus.OK).body(hotelService.getById(hotelId));
     }
+
 }

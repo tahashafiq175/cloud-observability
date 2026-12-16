@@ -1,7 +1,8 @@
 package com.HotelService.repository;
 
 import com.HotelService.entities.Hotel;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.bson.types.ObjectId;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
-public interface HotelRepository extends JpaRepository<Hotel, String> {
+public interface HotelRepository extends MongoRepository<Hotel, String> {
 }
